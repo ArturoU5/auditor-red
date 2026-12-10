@@ -1,0 +1,8 @@
+services:
+  monitor:
+    build: .
+    image: auditor-red:latest
+    env_file: .env            # credenciales fuera de la imagen
+    volumes:
+      - ./reportes:/app/reportes
+      - ./config:/app/config:ro

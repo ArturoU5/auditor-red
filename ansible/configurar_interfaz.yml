@@ -1,0 +1,20 @@
+---
+- name: Configurar descripcion de interfaz (idempotente)
+  hosts: routers
+  gather_facts: false
+  vars:
+    interfaz: GigabitEthernet2
+    descripcion: "Enlace gestionado por Ansible"
+  tasks:
+    - name: Aplicar descripcion y habilitar la interfaz
+      cisco.ios.ios_interfaces:
+        config:
+          - name: "{{ interfaz }}"
+            description: "{{ descripcion }}"
+            enabled: true
+        state: merged
+      register: resultado
+
+    - name: Mostrar si hubo cambios
+      ansible.builtin.debug:
+        msg: "Cambios aplicados: {{ resultado.changed }}"

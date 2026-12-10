@@ -1,0 +1,7 @@
+# --- Ampliacion ---
+.env
+backups/
+reportes/
+logs/
+venv/
+__pycache__/

@@ -1,0 +1,11 @@
+---
+- name: Respaldar la configuracion en ejecucion
+  hosts: routers:switches
+  gather_facts: false
+  tasks:
+    - name: Guardar running-config en la carpeta backups
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+          filename: "{{ inventory_hostname }}.cfg"

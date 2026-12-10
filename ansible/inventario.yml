@@ -1,0 +1,17 @@
+---
+all:
+  children:
+    routers:
+      hosts:
+        r1-virl:
+          ansible_host: 10.10.20.171
+    switches:
+      hosts:
+        sw1-virl:
+          ansible_host: 10.10.20.172
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: cisco.ios.ios
+    # Credenciales desde variables de entorno (nunca en el repositorio)
+    ansible_user: "{{ lookup('env', 'CISCO_USER') }}"
+    ansible_password: "{{ lookup('env', 'CISCO_PASSWORD') }}"

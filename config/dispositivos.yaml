@@ -1,0 +1,4 @@
+dispositivos:
+  - nombre: "R1"
+    host: "10.10.20.171"
+    puerto: 443
